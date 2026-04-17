@@ -1,0 +1,107 @@
+```react
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+export default function SchoolDemo() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <div className="font-sans bg-gray-50 text-gray-900">
+      {/* Header */}
+      <div className="flex justify-between items-center p-4 bg-blue-900 text-white sticky top-0 z-50">
+        <div className="font-bold">Sunrise School</div>
+        <button onClick={() => setMenuOpen(!menuOpen)}>☰</button>
+      </div>
+
+      {menuOpen && (
+        <div className="bg-white p-4 shadow">
+          <div className="space-y-2">
+            <div>Home</div>
+            <div>About</div>
+            <div>Admissions</div>
+            <div>Contact</div>
+          </div>
+        </div>
+      )}
+
+      {/* Hero */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="p-6 text-center bg-blue-100"
+      >
+        <h1 className="text-xl font-bold">Welcome to Sunrise Public School</h1>
+        <p className="mt-2">Building Bright Futures</p>
+        <div className="mt-4 space-y-2">
+          <button className="bg-blue-600 text-white px-4 py-2 rounded-xl w-full">Apply Now</button>
+          <a
+            href="https://wa.me/919999999999"
+            className="block bg-green-500 text-white px-4 py-2 rounded-xl"
+          >
+            WhatsApp Chat
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Highlights */}
+      <div className="p-4 grid grid-cols-1 gap-3">
+        {["100% Results", "Expert Teachers", "Modern Campus"].map((item, i) => (
+          <motion.div
+            key={i}
+            initial={{ x: 50, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            className="bg-white p-4 rounded-2xl shadow"
+          >
+            {item}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Admissions */}
+      <motion.div
+        initial={{ y: 50, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        className="p-4"
+      >
+        <h2 className="font-bold text-lg">Admissions Open</h2>
+        <input className="w-full p-2 mt-2 border rounded" placeholder="Student Name" />
+        <input className="w-full p-2 mt-2 border rounded" placeholder="Class" />
+        <input className="w-full p-2 mt-2 border rounded" placeholder="Phone" />
+        <button className="bg-orange-500 text-white w-full p-2 mt-3 rounded-xl">
+          Submit
+        </button>
+      </motion.div>
+
+      {/* Gallery */}
+      <div className="p-4 grid grid-cols-2 gap-2">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="bg-gray-300 h-24 rounded-xl"></div>
+        ))}
+      </div>
+
+      {/* Contact */}
+      <div className="p-4">
+        <h2 className="font-bold">Contact Us</h2>
+        <p>📍 Hingona</p>
+        <p>📞 9999999999</p>
+      </div>
+
+      {/* WhatsApp Floating */}
+      <a
+        href="https://wa.me/919999999999"
+        className="fixed bottom-20 right-4 bg-green-500 text-white px-4 py-3 rounded-full shadow-lg"
+      >
+        💬
+      </a>
+
+      {/* Bottom Bar */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white shadow flex justify-around p-2">
+        <button>📞 Call</button>
+        <button>📝 Apply</button>
+        <a href="https://wa.me/919999999999">💬 WhatsApp</a>
+      </div>
+    </div>
+  );
+}
+```
+
